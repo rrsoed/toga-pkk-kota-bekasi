@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#245b37">
+<meta name="description" content="Ensiklopedia digital Tanaman Obat Keluarga TP PKK Kota Bekasi.">
+<title>TOGA PKK Kota Bekasi</title>
+<style>
+:root{--green:#245b37;--green2:#397b4b;--pale:#eaf3e9;--ink:#203126;--muted:#66756b;--line:#e2e9e2;--cream:#fbfcf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#1c4c2e,#4c8b58);color:#fff;padding:28px 18px 26px;position:relative;overflow:hidden}
+header:after{content:"🌿";position:absolute;font-size:130px;right:0;bottom:-28px;opacity:.13;transform:rotate(-20deg)}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}.topline{font-size:11px;letter-spacing:2px;font-weight:800;opacity:.9}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.04;margin:11px 0 9px;letter-spacing:-1px}header p{max-width:560px;color:#e6f1e7;line-height:1.55;margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#ffffff20;border:1px solid #ffffff40;padding:7px 11px;border-radius:30px;font-size:11px;margin-top:17px}
+main{padding:23px 0 45px}.intro{display:flex;justify-content:space-between;gap:14px;align-items:end;margin-bottom:14px}.intro h2{font-size:21px;margin:0 0 5px}.intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 12px}input,select{font:inherit;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px;color:var(--ink);min-height:46px}input{flex:1;min-width:180px}select{min-width:145px;max-width:100%}
+.count{font-size:12px;color:var(--muted);margin:10px 0 13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 4px 14px #183b2010;display:flex;flex-direction:column}
+.art{height:132px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f7fff2,#e3f0df);font-size:58px;position:relative}
+.art small{position:absolute;bottom:10px;left:12px;background:#ffffffd9;color:var(--green);padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.body{padding:14px;display:flex;flex-direction:column;flex:1}.tag{display:inline-block;align-self:flex-start;background:var(--pale);color:var(--green);border-radius:20px;padding:5px 9px;font-size:10px;font-weight:800}
+h3{font-size:18px;margin:10px 0 2px}.latin{font-size:12px;color:var(--muted);font-style:italic}.desc{font-size:13px;color:#56645a;line-height:1.5;margin:10px 0 14px;flex:1}
+button{border:0;border-radius:11px;background:var(--green);color:white;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer}button:active{transform:scale(.98)}
+.secondary{background:var(--pale);color:var(--green)}.empty{padding:30px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:15px;color:var(--muted)}
+.note{margin-top:23px;padding:14px 15px;border-radius:14px;background:#fff8e8;border:1px solid #efe1ba;color:#66552d;font-size:12px;line-height:1.55}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 12px 30px}
+.modal{display:none;position:fixed;inset:0;background:#102216a8;z-index:10;padding:14px;overflow:auto}.panel{max-width:650px;margin:22px auto;background:#fff;border-radius:20px;padding:19px;box-shadow:0 20px 60px #0003}.paneltop{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h2{font-size:25px;margin:13px 0 3px}.close{background:#edf3ed;color:var(--green);padding:9px 12px}.detailart{height:155px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:72px;margin-top:14px}.field{margin:16px 0}.field b{display:block;color:var(--green);font-size:12px;margin-bottom:5px}.field p{margin:0;line-height:1.6;font-size:14px}
+@media(min-width:700px){header{padding:42px 18px 38px}.art{height:150px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="topline">ENSIKLOPEDIA TANAMAN OBAT KELUARGA</div>
+  <h1>TOGA PKK<br>Kota Bekasi</h1>
+  <p>Mengenal tanaman, memahami pemanfaatan tradisional, dan menumbuhkan pekarangan keluarga yang bermanfaat.</p>
+  <div class="pill">🌱 Media edukasi Pokja III TP PKK Kota Bekasi</div>
+</div></header>
+<main class="wrap">
+  <div class="intro"><div><h2>Jelajahi koleksi TOGA</h2><p>Temukan informasi tanaman berdasarkan nama atau kelompoknya.</p></div></div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Cari nama tanaman..." aria-label="Cari tanaman">
+    <select id="category" aria-label="Filter kategori"><option value="">Semua kategori</option></select>
+  </div>
+  <div class="count" id="count">Memuat katalog…</div>
+  <section class="grid" id="grid"></section>
+  <div class="note"><b>Catatan penting:</b> Informasi manfaat pada katalog ini menjelaskan penggunaan tradisional, bukan klaim bahwa tanaman dapat menyembuhkan penyakit. Informasi ini tidak menggantikan diagnosis, pengobatan, atau konsultasi tenaga kesehatan. Pastikan identifikasi tanaman benar dan perhatikan keamanan penggunaannya.</div>
+</main>
+<footer>TOGA PKK Kota Bekasi · Edukasi keluarga, tanaman, dan pemanfaatan pekarangan</footer>
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()">
+ <div class="panel"><div class="paneltop"><b style="color:var(--green)">PROFIL TANAMAN</b><button class="close" onclick="closeModal()">Tutup ✕</button></div><div id="detail"></div></div>
+</div>
+<script>
+/* DATA TANAMAN: Tambahkan atau ubah data pada daftar ini saat memperbarui katalog. */
+const plants = [
+{id:"001",name:"Jahe",latin:"Zingiber officinale",category:"Rimpang",emoji:"🫚",desc:"Tanaman rimpang aromatik yang banyak ditanam di pekarangan dan digunakan sebagai bumbu.",benefit:"Secara tradisional digunakan sebagai bahan minuman hangat dan pangan.",part:"Rimpang.",use:"Rimpang dicuci, dimemarkan, lalu diseduh atau direbus sebagai minuman.",grow:"Tanam rimpang bertunas pada media gembur. Letakkan di tempat terang dan jaga kelembapan tanah.",safety:"Hindari konsumsi berlebihan. Konsultasikan dengan tenaga kesehatan bila memiliki kondisi medis atau menggunakan obat rutin."},
+{id:"002",name:"Kunyit",latin:"Curcuma longa",category:"Rimpang",emoji:"🌼",desc:"Tanaman rimpang dengan daging berwarna kuning-oranye, sering digunakan dalam masakan dan jamu.",benefit:"Secara tradisional digunakan sebagai bahan jamu dan bumbu masakan.",part:"Rimpang.",use:"Dibersihkan lalu digunakan sebagai bumbu atau bahan minuman tradisional.",grow:"Tanam rimpang bertunas pada tanah gembur dengan drainase baik.",safety:"Penggunaan sebagai bahan pangan berbeda dari konsumsi ekstrak atau suplemen berkonsentrasi tinggi."},
+{id:"003",name:"Kencur",latin:"Kaempferia galanga",category:"Rimpang",emoji:"🌱",desc:"Tanaman rimpang beraroma khas dengan daun lebar yang tumbuh dekat permukaan tanah.",benefit:"Secara tradisional digunakan sebagai bahan beras kencur dan bumbu.",part:"Rimpang.",use:"Dicuci dan digunakan sebagai bahan minuman tradisional atau bumbu masakan.",grow:"Tanam rimpang pada media gembur, lembap, dan teduh sebagian.",safety:"Hentikan penggunaan jika timbul reaksi yang tidak diinginkan."},
+{id:"004",name:"Temulawak",latin:"Curcuma xanthorrhiza",category:"Rimpang",emoji:"🪴",desc:"Tanaman rimpang yang dikenal luas di Indonesia sebagai bahan jamu tradisional.",benefit:"Secara tradisional digunakan dalam ramuan herbal dan minuman.",part:"Rimpang.",use:"Rimpang dibersihkan dan diolah sebagai bahan minuman tradisional.",grow:"Tanam rimpang bertunas di tanah subur, gembur, dan tidak tergenang.",safety:"Tidak dimaksudkan untuk mendiagnosis, mengobati, atau menyembuhkan penyakit."},
+{id:"005",name:"Serai",latin:"Cymbopogon citratus",category:"Daun dan batang",emoji:"🌾",desc:"Rumput aromatik dengan batang beraroma lemon yang mudah ditanam dalam rumpun.",benefit:"Digunakan sebagai bumbu masakan dan bahan minuman herbal.",part:"Batang dan daun.",use:"Batang dapat dimemarkan untuk bumbu atau diseduh sebagai minuman.",grow:"Tanam anakan/rumpun di tempat cukup matahari dan siram teratur.",safety:"Pastikan tanaman teridentifikasi dengan benar sebelum digunakan."},
+{id:"006",name:"Lidah Buaya",latin:"Aloe vera",category:"Daun",emoji:"🌵",desc:"Tanaman sukulen dengan daun tebal yang mengandung gel bening.",benefit:"Gel digunakan secara tradisional untuk perawatan luar kulit dan rambut.",part:"Gel bening pada daun.",use:"Gunakan hanya gel bening yang telah dibersihkan untuk pemakaian luar.",grow:"Tanam di media porous dan hindari penyiraman berlebihan.",safety:"Jangan konsumsi getah/lateks kuning. Uji pada area kecil kulit dan hentikan jika iritasi."},
+{id:"007",name:"Daun Sirih",latin:"Piper betle",category:"Daun",emoji:"🍃",desc:"Tanaman merambat dengan daun berbentuk hati dan aroma khas.",benefit:"Daun sirih dikenal dalam berbagai praktik tradisional dan budaya Indonesia.",part:"Daun.",use:"Pemanfaatan tradisional berbeda-beda menurut kebiasaan setempat.",grow:"Sediakan rambatan atau penyangga, media lembap, dan cahaya tidak langsung.",safety:"Jangan menggunakan ramuan pada luka atau area sensitif tanpa arahan tenaga kesehatan."},
+{id:"008",name:"Mint",latin:"Mentha spicata",category:"Daun",emoji:"🌿",desc:"Herba berdaun hijau dengan aroma segar yang cocok ditanam di pot.",benefit:"Daun mint digunakan sebagai bahan minuman, makanan, dan pemberi aroma.",part:"Daun.",use:"Daun segar dapat ditambahkan pada minuman atau makanan.",grow:"Tanam pada media lembap dengan cahaya cukup; pangkas agar tumbuh rimbun.",safety:"Hindari penggunaan minyak atsiri pekat tanpa petunjuk yang sesuai."},
+{id:"009",name:"Rosela",latin:"Hibiscus sabdariffa",category:"Bunga dan kelopak",emoji:"🌺",desc:"Tanaman berbunga dengan kelopak merah yang sering diolah menjadi minuman.",benefit:"Kelopak rosela digunakan sebagai bahan minuman dan pangan.",part:"Kelopak bunga.",use:"Kelopak yang telah diolah dapat diseduh sebagai minuman.",grow:"Tanam dari biji di tempat terkena matahari dan tanah dengan drainase baik.",safety:"Perhatikan kebersihan bahan dan konsultasikan konsumsi rutin bila memiliki kondisi kesehatan tertentu."},
+{id:"010",name:"Kemangi",latin:"Ocimum × africanum",category:"Daun",emoji:"🌿",desc:"Tanaman aromatik yang daunnya umum digunakan sebagai lalapan dan bumbu.",benefit:"Dimanfaatkan terutama sebagai bahan pangan dan penambah aroma.",part:"Daun dan pucuk.",use:"Cuci bersih lalu gunakan sebagai lalapan atau campuran masakan.",grow:"Tanam dari biji atau stek pada tempat cukup matahari dan siram secukupnya.",safety:"Cuci bersih sebelum dikonsumsi."},
+{id:"011",name:"Pandan",latin:"Pandanus amaryllifolius",category:"Daun",emoji:"🌱",desc:"Tanaman berdaun panjang dengan aroma khas yang sering digunakan dalam masakan.",benefit:"Digunakan sebagai pewangi alami makanan dan minuman.",part:"Daun.",use:"Cuci daun, simpulkan atau potong, lalu gunakan sebagai pewangi masakan.",grow:"Tanam anakan pada tanah lembap dan tempat dengan cahaya cukup.",safety:"Gunakan tanaman yang bersih dan bebas kontaminasi."},
+{id:"012",name:"Kumis Kucing",latin:"Orthosiphon aristatus",category:"Daun dan bunga",emoji:"🌿",desc:"Tanaman herba berbunga putih atau ungu dengan benang sari panjang.",benefit:"Daunnya dikenal dalam penggunaan ramuan tradisional.",part:"Daun.",use:"Penggunaan sebagai ramuan tradisional perlu memperhatikan dosis dan kondisi kesehatan.",grow:"Tanam stek pada media gembur dan lembap dengan sinar matahari cukup.",safety:"Jangan digunakan untuk menggantikan pemeriksaan atau obat dari dokter, khususnya pada gangguan ginjal."}
+];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function init(){
+ const cats=[...new Set(plants.map(p=>p.category))].sort();
+ $("category").innerHTML='<option value="">Semua kategori</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+ render();
+}
+function render(){
+ const q=$("search").value.toLowerCase().trim(),cat=$("category").value;
+ const found=plants.filter(p=>(!cat||p.category===cat)&&[p.name,p.latin,p.category,p.desc,p.benefit].join(" ").toLowerCase().includes(q));
+ $("count").textContent=`Menampilkan ${found.length} dari ${plants.length} tanaman`;
+ $("grid").innerHTML=found.length?found.map(p=>`<article class="card"><div class="art">${p.emoji}<small>${esc(p.category)}</small></div><div class="body"><span class="tag">${esc(p.category)}</span><h3>${esc(p.name)}</h3><div class="latin">${esc(p.latin)}</div><p class="desc">${esc(p.desc)}</p><button onclick="showDetail('${p.id}')">Lihat profil tanaman</button></div></article>`).join(""):'<div class="empty">Tanaman tidak ditemukan. Coba kata kunci lain.</div>';
+}
+function showDetail(id){
+ const p=plants.find(x=>x.id===id);if(!p)return;
+ const fields=[["Deskripsi","desc"],["Manfaat tradisional","benefit"],["Bagian yang digunakan","part"],["Cara pemanfaatan","use"],["Cara menanam dan merawat","grow"],["Catatan keamanan","safety"]];
+ $("detail").innerHTML=`<div class="detailart">${p.emoji}</div><h2>${esc(p.name)}</h2><div class="latin">${esc(p.latin)}</div>`+fields.map(([label,key])=>`<div class="field"><b>${label}</b><p>${esc(p[key])}</p></div>`).join("");
+ $("modal").style.display="block";document.body.style.overflow="hidden";
+}
+function closeModal(){$("modal").style.display="none";document.body.style.overflow="";}
+$("search").addEventListener("input",render);$("category").addEventListener("change",render);
+init();
+</script>
+</body>
+</html>
